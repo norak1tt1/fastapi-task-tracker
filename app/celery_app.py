@@ -6,6 +6,6 @@ celery_app = Celery("worker", broker=settings.REDIS_URL, backend=settings.REDIS_
 
 @celery_app.task
 def send_task_created_notification(username: str, task_title: str):
-    time.sleep(3)  # Имитация отправки email/уведомления
+    time.sleep(3)  
     print(f"[CELERY NOTIFICATION] Пользователь {username} создал задачу: '{task_title}'")
     return f"Notification sent for {task_title}"
